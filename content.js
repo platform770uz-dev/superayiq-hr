@@ -27,11 +27,11 @@ window.HR_CONTENT = {
     footer: "SUPER AYIQ · Farg‘ona"
   },
   welcome: {
-    title: "Farg‘onada haydovchi-menejer kerak",
-    lead: "SUPER AYIQ jamoasi Farg‘ona shahri uchun haydovchi-menejer qidirmoqda. Vazifa — shaxsiy avtomobilingizda shahar bo‘ylab bizneslarga borish va ularning egalari bilan suhbatlashish.",
+    title: "Farg‘onada sotuv menejeri kerak",
+    lead: "SUPER AYIQ jamoasi Farg‘ona shahri uchun sotuv menejeri qidirmoqda. Vazifa — shahar bo‘ylab bizneslarga borish va ularning egalari bilan suhbatlashish. Bizga g‘ayratli, maqsadli va o‘rganishga tayyor inson kerak.",
     intro: "Bu sahifada ish bilan to‘liq tanishasiz va o‘zingizni sinab ko‘rasiz. Hammasi 20–25 daqiqa vaqt oladi.",
     steps: [
-      { title: "Anketa", text: "Siz haqingizda 8 ta qisqa savol" },
+      { title: "Anketa", text: "Siz haqingizda 5 ta qisqa savol" },
       { title: "Darslar", text: "Ish qanday o‘tishi haqida 3 ta qisqa dars" },
       { title: "Sinov", text: "20 ta ish vaziyati: siz qanday yo‘l tutasiz?" },
       { title: "Ariza", text: "Ism va telefon raqamingiz" }
@@ -41,25 +41,6 @@ window.HR_CONTENT = {
   },
   // Анкета: один экран — один вопрос. stop — ответ, после которого кандидат дальше не идёт (жёсткий отсев).
   anketa: [
-    {
-      id: "car",
-      title: "Shaxsiy avtomobilingiz bormi?",
-      fields: [{ id: "car", type: "choice", options: [
-        { id: "own", text: "Ha, o‘zimniki" },
-        { id: "family", text: "Oilamizniki, lekin doim men haydayman" },
-        { id: "sometimes", text: "Yo‘q, ba’zan qarindoshlarimnikini olaman", stop: "car" },
-        { id: "no", text: "Yo‘q", stop: "car" }
-      ] }]
-    },
-    {
-      id: "license",
-      title: "Haydovchilik guvohnomangiz bormi?",
-      fields: [{ id: "license", type: "choice", options: [
-        { id: "1plus", text: "Ha, 1 yildan ko‘proq haydayman" },
-        { id: "less", text: "Ha, lekin 1 yildan kam", stop: "license" },
-        { id: "no", text: "Yo‘q", stop: "license" }
-      ] }]
-    },
     {
       id: "schedule",
       title: "Dushanbadan shanbagacha to‘liq kun ishlay olasizmi?",
@@ -92,17 +73,6 @@ window.HR_CONTENT = {
       ]
     },
     {
-      id: "carinfo",
-      title: "Avtomobilingiz haqida",
-      fields: [
-        { id: "model", type: "text", label: "Markasi va yili", placeholder: "Masalan: Cobalt, 2021", max: 60 },
-        { id: "fuel", type: "choice", label: "Qaysi yoqilg‘ida yuradi?", grid: true, options: [
-          { id: "benzin", text: "Benzin" }, { id: "metan", text: "Metan" },
-          { id: "propan", text: "Propan" }, { id: "elektr", text: "Elektr yoki gibrid" }
-        ] }
-      ]
-    },
-    {
       id: "exp",
       title: "Sotuv yoki mijozlar bilan ishlash tajribangiz bormi?",
       fields: [
@@ -131,8 +101,6 @@ window.HR_CONTENT = {
   stop: {
     title: "Rahmat, vaqt ajratganingiz uchun!",
     reasons: {
-      car: "bu ishda shaxsiy avtomobil (yoki doim o‘zingiz haydaydigan oilaviy avtomobil) majburiy shart",
-      license: "bu ishda kamida 1 yillik haydovchilik tajribasi kerak",
       schedule: "bu ish to‘liq kun, haftasiga 5–6 kun"
     },
     text: "Afsuski, {reason}. Shuning uchun hozircha bu vakansiya sizga mos kelmaydi. Yangi vakansiyalarimizni Instagram sahifamizda e’lon qilib boramiz.",
@@ -142,7 +110,7 @@ window.HR_CONTENT = {
   lessons: [
     {
       title: "Ish kuni qanday o‘tadi",
-      image: "img/lesson1.jpg",
+      image: "img/lesson1.jpg?v=2",
       blocks: [
         { h: "Ertalab: ro‘yxat va yo‘nalish", p: "Kun boshida sizga bugun borish kerak bo‘lgan bizneslar ro‘yxati beriladi: kafe, do‘kon, go‘zallik saloni, o‘quv markazi va boshqalar. Yo‘nalishni o‘zingiz tuzasiz: qaysi biridan boshlash, qaysi ko‘chadan o‘tish." },
         { h: "Kun davomida: tashriflar", p: "Har bir biznesga kirib, egasi yoki rahbari bilan qisqa suhbatlashasiz. Telefoningizda tayyor video namunalarimizni ko‘rsatasiz. Qiziqish bildirishsa, keyingi uchrashuv vaqtini kelishib olasiz." },
@@ -178,17 +146,17 @@ window.HR_CONTENT = {
         { h: "Har bir to‘lovdan 15–20%", p: "Siz olib kelgan mijoz har safar to‘lov qilganda, shu to‘lovning 15–20 foizi sizniki. Mijoz biz bilan qancha uzoq ishlasa, daromadingiz ham shuncha uzoq davom etadi." },
         { h: "Misol", p: "Mijoz har oy 1 000 000 so‘m to‘laydi. Sizning ulushingiz — har oy 150 000–200 000 so‘m, u to‘lashda davom etar ekan. Bunday mijozlar 5 ta bo‘lsa — oyiga 750 000–1 000 000 so‘m, 10 ta bo‘lsa — 1,5–2 million so‘m. Har bir yangi mijoz bilan daromadingiz o‘sib boradi.", note: "Misoldagi summalar faqat hisoblashni tushuntirish uchun." },
         { h: "Ulush qachon hisoblanadi", p: "Ulush mijozning to‘lovi kelib tushgandan keyin hisoblanadi. Uchrashuv yoki va’da uchun emas — faqat haqiqiy to‘lov uchun." },
-        { h: "Yoqilg‘i va yordam", p: "Yo‘l xarajatlari uchun yoqilg‘i kompensatsiyasi beriladi, miqdori suhbatda aytiladi. Bundan tashqari, sizga tayyor bizneslar ro‘yxati, o‘qitish, tayyor suhbat skripti va mijozga ko‘rsatish uchun video namunalar beriladi." },
+        { h: "Biz nima beramiz", p: "Sizga tayyor bizneslar ro‘yxati, o‘qitish, tayyor suhbat skripti va mijozga ko‘rsatish uchun video namunalar beriladi. Ishni boshlashda jamoa doim yoningizda bo‘ladi." },
         { h: "Birinchi oy", p: "Boshida mijozlar kam bo‘ladi — sabr va har kungi tashriflar kerak. Daromad mijozlar bazangiz bilan birga o‘sadi." }
       ],
-      keys: ["Oylik yo‘q — har bir to‘lovdan 15–20%", "Ulush to‘lov kelib tushgach hisoblanadi", "Yoqilg‘i kompensatsiyasi bor"]
+      keys: ["Oylik yo‘q — har bir to‘lovdan 15–20%", "Ulush to‘lov kelib tushgach hisoblanadi", "O‘qitish va tayyor skript beriladi"]
     }
   ],
   lessonNext: "Keyingi dars",
   lessonLast: "Sinovga o‘tish",
   test: {
     title: "Sinov: 20 ta ish vaziyati",
-    image: "img/test.jpg",
+    image: "img/test.jpg?v=2",
     intro: "Har bir vaziyatda o‘zingiz haqiqatan qanday yo‘l tutishingizga eng yaqin javobni tanlang. Javob tanlangach, keyingi vaziyat ochiladi — ortga qaytib bo‘lmaydi. Taxminan 10 daqiqa.",
     button: "Sinovni boshlash",
     // Порядок вопросов общий для всех, порядок ответов перемешивается у каждого кандидата.
@@ -339,7 +307,7 @@ window.HR_CONTENT = {
   done: {
     title: "Rahmat, {name}!",
     text: "Arizangiz qabul qilindi. Javoblaringizni ko‘rib chiqib, sizga qo‘ng‘iroq qilamiz. Telefoningiz yoqiq bo‘lsin.",
-    image: "img/done.jpg",
+    image: "img/done.jpg?v=2",
     instagram: "Instagram sahifamiz: @superayiq"
   }
 };

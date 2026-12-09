@@ -110,7 +110,7 @@
 
   function renderWelcome() {
     const w = C.welcome;
-    paint('<figure class="hero"><img src="img/hero.jpg" alt="" width="768" height="768"></figure>' +
+    paint('<figure class="hero"><img src="img/hero.jpg?v=2" alt="" width="768" height="768"></figure>' +
       '<p class="chip">' + H(C.ui.tag) + "</p><h1>" + H(w.title) + '</h1><p class="lead">' + H(w.lead) + "</p><p>" + H(w.intro) + "</p>" +
       '<ol class="steps">' + w.steps.map((s, i) => '<li><span class="num">' + (i + 1) + "</span><span><b>" + H(s.title) + "</b><br>" + H(s.text) + "</span></li>").join("") + "</ol>" +
       '<p class="note">' + H(w.note) + "</p>" +
