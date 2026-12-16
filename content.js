@@ -308,11 +308,12 @@ window.HR_CONTENT = {
     errRepeat: "Bu raqam bilan ariza avval yuborilgan. Javoblaringiz bizda bor, tez orada qo‘ng‘iroq qilamiz."
   },
   tg: {
-    title: "Telegram orqali ham bog‘lanaylik (ixtiyoriy)",
-    text: "Telegram’dagi username’ingizni yozing: suhbatga taklifni u yerga ham yuboramiz. Username Telegram → Sozlamalar bo‘limida turadi.",
+    doneTitle: "Oxirgi qadam, {name}!",
+    doneText: "Raqamingiz qabul qilindi. Endi Telegram username’ingizni yozing: suhbatga taklifni Telegram orqali yuboramiz.",
+    title: "Telegram username’ingiz",
+    text: "Qayerda topiladi: Telegram → Sozlamalar → Foydalanuvchi nomi (Username). Bo‘sh bo‘lsa, o‘sha yerda o‘zingizga nom yarating (masalan, ali_karimov) va shu yerga yozing.",
     placeholder: "username",
-    save: "Telegramni saqlash",
-    skip: "Kerak emas",
+    save: "Yuborish",
     saving: "Saqlanmoqda…",
     saved: "Rahmat! Telegram saqlandi: ",
     err: "Username’ni tekshiring: kamida 5 ta belgi, lotin harflari, raqam yoki _"
