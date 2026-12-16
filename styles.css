@@ -120,3 +120,11 @@ p { margin: 0 0 12px; }
   h1 { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Telegram после заявки */
+.tgbox { margin: 18px 0 6px; padding: 16px; border: 2px solid var(--line); border-radius: 16px; background: var(--soft); text-align: left; }
+.tgbox .label { margin-top: 0; }
+.tgbox .hint { font-size: 15px; margin: 4px 0 12px; color: var(--ink); }
+.tgbox .phone span { background: #fff; }
+.tgbox .btn.ghost { margin-top: 8px; }
+.tgok { color: var(--good); font-weight: 700; margin: 14px 0 4px; }

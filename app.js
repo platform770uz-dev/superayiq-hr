@@ -293,6 +293,7 @@
       if (!res.ok || !body.ok) throw new Error(body.error || "http " + res.status);
       if (!body.repeat) pixel("Lead", { content_name: C.vacancy });
       S.step = "done"; S.done = true; S.doneName = name.split(" ")[0]; S.repeat = !!body.repeat;
+      S.tg = body.tg && body.tg.id && body.tg.t ? body.tg : null; S.tgState = ""; S.tgName = ""; // необязательный Telegram — уже после заявки
       if (body.preview) S.preview = body.preview; // только при проверке с localhost
       render();
     } catch {
@@ -305,9 +306,42 @@
   function renderDone() {
     const d = C.done;
     let html = '<figure class="pic"><img src="' + d.image + '" alt="" width="768" height="576"></figure><h2>' + H(fill(d.title, { name: S.doneName || "" })) + '</h2><p class="lead">' + H(S.repeat ? C.contact.errRepeat : d.text) + "</p>" +
+      tgBlock() +
       '<a class="btn ghost" href="' + CONFIG.instagramUrl + '" target="_blank" rel="noopener">' + H(d.instagram) + "</a>";
     if (S.preview) html += '<pre class="preview">' + esc(JSON.stringify(S.preview, null, 2)) + "</pre>";
     paint(html);
+  }
+
+  // ---------- Telegram после заявки (необязательно) ----------
+  function tgName(v) {
+    const n = String(v || "").replace(/\s/g, "").replace(/^https?:\/\//i, "").replace(/^(www\.)?(t|telegram)\.me\//i, "").replace(/^@+/, "").replace(/[/?#].*$/, "");
+    return /^[a-z][a-z0-9_]{3,31}$/i.test(n) ? n : "";
+  }
+  function tgBlock() {
+    const g = C.tg;
+    if (!S.tg || S.tgState === "skip") return "";
+    if (S.tgState === "saved") return '<p class="tgok">' + H(fill(g.saved, { name: "" })) + "<b>@" + esc(S.tgName) + "</b></p>";
+    return '<div class="tgbox"><p class="label">' + H(g.title) + '</p><p class="hint">' + H(g.text) + "</p>" +
+      '<div class="phone"><span>@</span><input class="text" id="f-tg" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="' + H(g.placeholder) + '" value="' + esc(S.tgName) + '"></div>' +
+      '<p class="err" id="err" hidden></p><div class="nav column"><button type="button" class="btn primary" data-act="tg-save">' + H(g.save) + "</button>" +
+      '<button type="button" class="btn ghost" data-act="tg-skip">' + H(g.skip) + "</button></div></div>";
+  }
+  async function saveTg(btn) {
+    if (busy || !S.tg) return;
+    const g = C.tg;
+    const input = document.getElementById("f-tg");
+    const tg = tgName(input && input.value);
+    if (!tg) return showErr(g.err);
+    busy = true; btn.disabled = true; btn.textContent = T(g.saving);
+    try {
+      const res = await fetch(CONFIG.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "telegram", id: S.tg.id, t: S.tg.t, tg }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.ok) throw new Error(body.error || "http " + res.status);
+      busy = false; S.tgName = tg; S.tgState = "saved"; render();
+    } catch {
+      busy = false; btn.disabled = false; btn.textContent = T(g.save);
+      showErr(C.contact.errNetwork);
+    }
   }
 
   // ---------- продолжить с места ----------
@@ -344,6 +378,8 @@
     }
     if (act === "test-start") { S.step = "test"; S.q = S.test.length; return render(); }
     if (act === "submit") { submit(t); return; }
+    if (act === "tg-save") { saveTg(t); return; }
+    if (act === "tg-skip") { S.tgState = "skip"; return render(); }
     if (act === "resume") { return render(); }
     if (act === "restart") { const script = S.script; S = fresh(); S.script = script; return render(); }
   });

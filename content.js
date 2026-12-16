@@ -307,6 +307,16 @@ window.HR_CONTENT = {
     errNetwork: "Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.",
     errRepeat: "Bu raqam bilan ariza avval yuborilgan. Javoblaringiz bizda bor, tez orada qo‘ng‘iroq qilamiz."
   },
+  tg: {
+    title: "Telegram orqali ham bog‘lanaylik (ixtiyoriy)",
+    text: "Telegram’dagi username’ingizni yozing: suhbatga taklifni u yerga ham yuboramiz. Username Telegram → Sozlamalar bo‘limida turadi.",
+    placeholder: "username",
+    save: "Telegramni saqlash",
+    skip: "Kerak emas",
+    saving: "Saqlanmoqda…",
+    saved: "Rahmat! Telegram saqlandi: ",
+    err: "Username’ni tekshiring: kamida 5 ta belgi, lotin harflari, raqam yoki _"
+  },
   done: {
     title: "Rahmat, {name}!",
     text: "Arizangiz qabul qilindi. Javoblaringizni ko‘rib chiqib, sizga qo‘ng‘iroq qilamiz. Telefoningiz yoqiq bo‘lsin.",
