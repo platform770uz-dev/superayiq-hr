@@ -5,7 +5,7 @@ window.HR_CONTENT = {
   vacancy: "haydovchi-menejer-fargona",
   ui: {
     brand: "SUPER AYIQ",
-    tag: "Ochiq vakansiya · Farg‘ona",
+    tag: "Ochiq vakansiya · Farg‘ona, Qirg‘uli",
     levels: ["Anketa", "Darslar", "Sinov", "Ariza"],
     stage: "{n}-bosqich",
     next: "Keyingisi",
@@ -27,8 +27,8 @@ window.HR_CONTENT = {
     footer: "SUPER AYIQ · Farg‘ona"
   },
   welcome: {
-    title: "Farg‘onada sotuv menejeri kerak",
-    lead: "SUPER AYIQ jamoasi Farg‘ona shahri uchun sotuv menejeri qidirmoqda. Vazifa — shahar bo‘ylab bizneslarga borish va ularning egalari bilan suhbatlashish. Bizga g‘ayratli, maqsadli va o‘rganishga tayyor inson kerak.",
+    title: "Qirg‘ulida sotuv menejeri kerak",
+    lead: "SUPER AYIQ jamoasi Qirg‘uli dahasi va unga yaqin mahallalarda yashaydigan sotuv menejerini qidirmoqda. Vazifa — Farg‘ona bo‘ylab bizneslarga borish va ularning egalari bilan suhbatlashish. Bizga g‘ayratli, maqsadli va o‘rganishga tayyor inson kerak.",
     intro: "Bu sahifada ish bilan to‘liq tanishasiz va o‘zingizni sinab ko‘rasiz. Hammasi 20–25 daqiqa vaqt oladi.",
     steps: [
       { title: "Anketa", text: "Siz haqingizda 5 ta qisqa savol" },
@@ -41,6 +41,21 @@ window.HR_CONTENT = {
   },
   // Анкета: один экран — один вопрос. stop — ответ, после которого кандидат дальше не идёт (жёсткий отсев).
   anketa: [
+    {
+      id: "place",
+      title: "Qayerda yashaysiz?",
+      // Отсев по району: дальше идут только Qirg‘uli и соседние махалли, остальные — экран stop.
+      fields: [
+        { id: "place", type: "choice", options: [
+          { id: "qirguli", text: "Qirg‘uli dahasida" },
+          { id: "qirguli_near", text: "Qirg‘uliga yaqin mahallada (20 daqiqagacha yo‘l)" },
+          { id: "fargona", text: "Farg‘ona shahrining boshqa qismida", stop: "place" },
+          { id: "far", text: "Marg‘ilon, Quvasoy yoki tumanlarda", stop: "place" },
+          { id: "other", text: "Boshqa joyda", stop: "place" }
+        ] },
+        { id: "mahalla", type: "text", label: "Mahallangiz nomi", placeholder: "Masalan: Qirg‘uli" }
+      ]
+    },
     {
       id: "schedule",
       title: "Dushanbadan shanbagacha to‘liq kun ishlay olasizmi?",
@@ -58,19 +73,6 @@ window.HR_CONTENT = {
         { id: "18", text: "18–20" }, { id: "21", text: "21–25" }, { id: "26", text: "26–30" },
         { id: "31", text: "31–40" }, { id: "41", text: "41–50" }, { id: "51", text: "51 va undan katta" }
       ] }]
-    },
-    {
-      id: "place",
-      title: "Qayerda yashaysiz?",
-      fields: [
-        { id: "place", type: "choice", grid: true, options: [
-          { id: "fargona", text: "Farg‘ona shahri" }, { id: "margilon", text: "Marg‘ilon" },
-          { id: "quvasoy", text: "Quvasoy" }, { id: "fargona_t", text: "Farg‘ona tumani" },
-          { id: "toshloq", text: "Toshloq tumani" }, { id: "oltiariq", text: "Oltiariq tumani" },
-          { id: "qoshtepa", text: "Qo‘shtepa tumani" }, { id: "other", text: "Boshqa joy" }
-        ] },
-        { id: "mahalla", type: "text", optional: true, label: "Mahallangiz nomi (ixtiyoriy)", placeholder: "Masalan: Yangi hayot" }
-      ]
     },
     {
       id: "exp",
@@ -101,7 +103,8 @@ window.HR_CONTENT = {
   stop: {
     title: "Rahmat, vaqt ajratganingiz uchun!",
     reasons: {
-      schedule: "bu ish to‘liq kun, haftasiga 5–6 kun"
+      schedule: "bu ish to‘liq kun, haftasiga 5–6 kun",
+      place: "bu vakansiya Qirg‘uli dahasi va unga yaqin mahallalarda yashovchilar uchun"
     },
     text: "Afsuski, {reason}. Shuning uchun hozircha bu vakansiya sizga mos kelmaydi. Yangi vakansiyalarimizni Instagram sahifamizda e’lon qilib boramiz.",
     change: "Javobni o‘zgartirish",
