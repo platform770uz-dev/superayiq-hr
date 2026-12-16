@@ -5,7 +5,7 @@ window.HR_CONTENT = {
   vacancy: "haydovchi-menejer-fargona",
   ui: {
     brand: "SUPER AYIQ",
-    tag: "Ochiq vakansiya · Farg‘ona, Qirg‘uli",
+    tag: "Ochiq vakansiya · Farg‘ona, Qirguli",
     levels: ["Anketa", "Darslar", "Sinov", "Ariza"],
     stage: "{n}-bosqich",
     next: "Keyingisi",
@@ -27,8 +27,8 @@ window.HR_CONTENT = {
     footer: "SUPER AYIQ · Farg‘ona"
   },
   welcome: {
-    title: "Qirg‘ulida sotuv menejeri kerak",
-    lead: "SUPER AYIQ jamoasi Qirg‘uli dahasi va unga yaqin mahallalarda yashaydigan sotuv menejerini qidirmoqda. Vazifa — Farg‘ona bo‘ylab bizneslarga borish va ularning egalari bilan suhbatlashish. Bizga g‘ayratli, maqsadli va o‘rganishga tayyor inson kerak.",
+    title: "Qirgulida sotuv menejeri kerak",
+    lead: "SUPER AYIQ jamoasi Qirguli dahasi va unga yaqin mahallalarda yashaydigan sotuv menejerini qidirmoqda. Vazifa — Farg‘ona bo‘ylab bizneslarga borish va ularning egalari bilan suhbatlashish. Bizga g‘ayratli, maqsadli va o‘rganishga tayyor inson kerak.",
     intro: "Bu sahifada ish bilan to‘liq tanishasiz va o‘zingizni sinab ko‘rasiz. Hammasi 20–25 daqiqa vaqt oladi.",
     steps: [
       { title: "Anketa", text: "Siz haqingizda 5 ta qisqa savol" },
@@ -44,16 +44,16 @@ window.HR_CONTENT = {
     {
       id: "place",
       title: "Qayerda yashaysiz?",
-      // Отсев по району: дальше идут только Qirg‘uli и соседние махалли, остальные — экран stop.
+      // Отсев по району: дальше идут только Qirguli и соседние махалли, остальные — экран stop.
       fields: [
         { id: "place", type: "choice", options: [
-          { id: "qirguli", text: "Qirg‘uli dahasida" },
-          { id: "qirguli_near", text: "Qirg‘uliga yaqin mahallada (20 daqiqagacha yo‘l)" },
+          { id: "qirguli", text: "Qirguli dahasida" },
+          { id: "qirguli_near", text: "Qirguliga yaqin mahallada (20 daqiqagacha yo‘l)" },
           { id: "fargona", text: "Farg‘ona shahrining boshqa qismida", stop: "place" },
           { id: "far", text: "Marg‘ilon, Quvasoy yoki tumanlarda", stop: "place" },
           { id: "other", text: "Boshqa joyda", stop: "place" }
         ] },
-        { id: "mahalla", type: "text", label: "Mahallangiz nomi", placeholder: "Masalan: Qirg‘uli" }
+        { id: "mahalla", type: "text", label: "Mahallangiz nomi", placeholder: "Masalan: Qirguli" }
       ]
     },
     {
@@ -104,7 +104,7 @@ window.HR_CONTENT = {
     title: "Rahmat, vaqt ajratganingiz uchun!",
     reasons: {
       schedule: "bu ish to‘liq kun, haftasiga 5–6 kun",
-      place: "bu vakansiya Qirg‘uli dahasi va unga yaqin mahallalarda yashovchilar uchun"
+      place: "bu vakansiya Qirguli dahasi va unga yaqin mahallalarda yashovchilar uchun"
     },
     text: "Afsuski, {reason}. Shuning uchun hozircha bu vakansiya sizga mos kelmaydi. Yangi vakansiyalarimizni Instagram sahifamizda e’lon qilib boramiz.",
     change: "Javobni o‘zgartirish",
